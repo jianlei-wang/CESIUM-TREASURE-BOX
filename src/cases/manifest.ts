@@ -164,6 +164,7 @@ import icon_helper_post_process_style from './helper-post-process-style/icon.web
 import icon_helper_post_process_video from './helper-post-process-video/icon.webp'
 import icon_helper_post_process_weather from './helper-post-process-weather/icon.webp'
 import icon_helper_sphere_camera from './helper-sphere-camera/icon.webp'
+import icon_helper_view_cube from './helper-view-cube/icon.webp'
 import icon_helper_walk from './helper-walk/icon.webp'
 import icon_helper_weather from './helper-weather/icon.webp'
 import icon_html_popup from './html-popup/icon.webp'
@@ -919,7 +920,7 @@ export const demos: CaseMeta[] = [
   { id: "helper-post-process-video", title: "图传-无人机 OSD 与链路画质", category: "effects", description: "无人机 OSD 叠层、模拟图传噪点干扰与数字图传马赛克三种链路画质：模拟远距离无线图传的画面劣化与飞行数据叠加。", tag: "后期特效", icon: icon_helper_post_process_video, updatedAt: "2026-11-01", available: true },
   { id: "helper-post-process-weather", title: "天气-雪线雾与雷雨特效", category: "effects", description: "雪线、山谷雾、降水、雨圈与闪电五种天气向屏幕空间特效：可调海拔与坡度形成雪线过渡，用雾顶与浓度控制山谷层雾，并叠加雨雪、地面雨圈与云底闪电。", tag: "后期特效", icon: icon_helper_post_process_weather, updatedAt: "2026-11-01", available: true },
   { id: "helper-sphere-camera", title: "球面环绕相机", category: "scene", description: "拖动地图围绕一点旋转相机，位置不变只改变朝向", tag: "场景工具", icon: icon_helper_sphere_camera, updatedAt: "2026-11-10", available: true },
-  { id: "helper-view-cube", title: "视角立方体", category: "widgets", description: "视角立方体与方位三轴，点击面或轴快速切换相机视角", tag: "界面控件", updatedAt: "2026-10-30", available: true },
+  { id: "helper-view-cube", title: "视角立方体", category: "widgets", description: "视角立方体与方位三轴，点击面或轴快速切换相机视角", tag: "界面控件", icon: icon_helper_view_cube, updatedAt: "2026-10-30", available: true },
   { id: "helper-walk", title: "步行漫游", category: "scene", description: "键盘步行模式，贴合地形行走并支持碰撞检测", tag: "场景工具", icon: icon_helper_walk, updatedAt: "2026-11-10", available: true },
   { id: "helper-weather", title: "雷达天气", category: "weather", description: "MeteoSwiss 雷达降雨、云层与闪电，含空间化雷声，可按时次回放", tag: "天气特效", icon: icon_helper_weather, updatedAt: "2026-10-30", available: true },
   { id: "html-popup", title: "自定义HTML弹窗", category: "draw", description: "地图点位绑定 HTML 弹窗，拖动地球弹窗跟随", tag: "标注弹窗", icon: icon_html_popup, updatedAt: "2026-08-24", available: true },

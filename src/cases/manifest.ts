@@ -39,6 +39,7 @@ import icon_city_point_light from './city-point-light/icon.webp'
 import icon_city_shader from './city-shader/icon.webp'
 import icon_city_style_shader from './city-style-shader/icon.webp'
 import icon_city_white_model from './city-white-model/icon.webp'
+import icon_city_wind_field from './city-wind-field/icon.webp'
 import icon_collapse_fracture_three from './collapse-fracture-three/icon.webp'
 import icon_collapse_three from './collapse-three/icon.webp'
 import icon_cosmic_blackhole from './cosmic-blackhole/icon.webp'
@@ -418,6 +419,7 @@ export const caseLoaders: Record<string, () => Promise<{ default: DemoCard }>> =
   'city-shader': () => import('./city-shader/index.ts'),
   'city-style-shader': () => import('./city-style-shader/index.ts'),
   'city-white-model': () => import('./city-white-model/index.ts'),
+  'city-wind-field': () => import('./city-wind-field/index.ts'),
   'collapse-fracture-three': () => import('./collapse-fracture-three/index.ts'),
   'collapse-three': () => import('./collapse-three/index.ts'),
   'cosmic-blackhole': () => import('./cosmic-blackhole/index.ts'),
@@ -795,6 +797,7 @@ export const demos: CaseMeta[] = [
   { id: "city-shader", title: "三维数据加载-城市建筑白模自定义着色器", category: "effects", description: "通过 CustomShader 片元着色器实现建筑高度渐变与动态扫描光带效果，参数实时可调", tag: "自定义着色器", icon: icon_city_shader, updatedAt: "2026-09-01", available: true },
   { id: "city-style-shader", title: "三维数据加载-城市建筑白模样式+着色器", category: "effects", description: "Cesium3DTileStyle 按建筑体量分级设色，叠加 CustomShader 边缘光与高度渐变亮度", tag: "样式着色", icon: icon_city_style_shader, updatedAt: "2026-09-01", available: true },
   { id: "city-white-model", title: "三维数据加载-城市建筑白模", category: "effects", description: "加载荷兰全境建筑白模 3D Tiles 数据，支持 LOD 精度切换与渲染、性能参数实时调节", tag: "城市白模", icon: icon_city_white_model, updatedAt: "2026-09-01", available: true },
+  { id: "city-wind-field", title: "城市局部风场", category: "weather", description: "把大气当作一层有厚度的流体，用三维噪声与示踪浓度做光线步进体积渲染：颜色表示该点风速，楼体会截断视线、在楼壁加速绕流并在背风侧留下低速尾流，风向风速随时间平滑漂移。", tag: "Cesium + WebGL2 · 体积渲染", icon: icon_city_wind_field, updatedAt: "2026-11-28", available: true },
   { id: "collapse-fracture-three", title: "建筑预破碎与局部坍塌", category: "cesium-three", description: "以参数化楼体块阵表示预破碎构件，触发后按距离衰减的冲量把楼层块体转为动态刚体，展示倾覆、抛射、落地与堆存；可调层数、柱网、冲量、延迟、阻尼和重建模式。", tag: "Cesium + Three.js · 多刚体断裂", icon: icon_collapse_fracture_three, updatedAt: "2026-10-23", available: true },
   { id: "collapse-three", title: "VFX 建筑碎裂坍塌", category: "particles", description: "建筑自底部失稳后整体倾斜下沉，触地瞬间由完整楼体切换为碎块群：碎块按抛物线飞散、翻滚并落地堆存，地面冲击尘环向外扩张，尘云持续抬升扩散并随风漂移。楼层数、碎块数、坍塌时长与保持时长、起爆力、尘环半径/速度、尘云量/尺寸/寿命/风向风速与尘云颜色、不透明度均可实时调整", tag: "Three.js, three.quarks, 粒子特效, 灾害", icon: icon_collapse_three, updatedAt: "2026-09-20", available: true },
   { id: "cosmic-blackhole", title: "VFX 黑洞吸积盘与相对论喷流", category: "particles", description: "以真实地球为基底的宏大天体场景：巨大黑洞悬停在地球上空约 1.4 Re 处，真实地球作为前景/基底出现在画面下方；开普勒剪切粒子盘自动生成旋臂与缠绕结构，盘面按有效温度做黑体着色，approaching 侧多普勒增亮偏蓝、receding 侧偏暗偏红；中心为黑洞剪影、边缘细亮光子环，上方叠加被引力弯折的次级成像弧；两极相对论性喷流带螺旋磁场结构与周期性激波亮结。尺度以地球半径 Re 为基准（盘面约 1 Re、喷流约 1 Re），盘内外半径、自转速度、亮度、多普勒强度、喷流功率/长度/亮结数、整体倾角与冷热颜色均可调整", tag: "Three.js, three.quarks, 天体物理, 相对论", icon: icon_cosmic_blackhole, updatedAt: "2026-09-21", available: true },

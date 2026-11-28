@@ -1084,11 +1084,12 @@ Entries discovered by the Agent during task execution should follow this format:
   - 响应式字幕避让断言：读取 `.ps-subtitle` 与 `.ps-rail` 的 `getBoundingClientRect`，确认字幕不越过 `--ps-safe-left/--ps-safe-right` 边界；`.ps-root` 在 ≤760px 时左右轨默认收起，通过 `.ps-stage-btn--compact` 打开、`.ps-rail-backdrop` 关闭。
 
 [User Instruction Summary]
-- Date: 2026-10-22
-- Context: 用户明确要求仓库只保留 master 与 jianlei-wang（连字符）两个分支
+- Date: 2026-11-28
+- Context: 用户再次要求同步所有分支，并指定后续所有提交以 jianlei-wang 分支为主（延续此前只保留 master 与 jianlei-wang 的约定）
 - Instructions:
   - 本仓库只允许 `master` 和 `jianlei-wang` 两个分支，禁止创建任何临时/功能分支，远程多余分支（含 `jianlei_wang`）需删除。
-  - 提交与推送一律直接使用现有分支（开发走 `jianlei-wang`，发布走 `master`），不要执行 `git checkout -b`。
+  - 后续所有提交与推送默认使用 `jianlei-wang` 分支（开发走 `jianlei-wang`，发布走 `master`），不要执行 `git checkout -b`。
+  - 新任务开始时先确认当前分支为 `jianlei-wang`，并保持本地与 `origin/jianlei-wang` 同步。
   - GitHub Pages 环境保护只允许 `master` 部署；`jianlei-wang` 推送不得触发 deploy job，否则 checks 会红。
 
 [Project Knowledge Summary]

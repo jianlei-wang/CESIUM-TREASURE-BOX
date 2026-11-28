@@ -87,6 +87,7 @@ import icon_diffuse_wall from './diffuse-wall/icon.webp'
 import icon_distance_measure from './distance-measure/icon.webp'
 import icon_draw_export from './draw-export/icon.webp'
 import icon_drill_strata from './drill-strata/icon.jpg'
+import icon_drone_flight_plan from './drone-flight-plan/icon.webp'
 import icon_dust_dispersion from './dust-dispersion/icon.webp'
 import icon_dynamic_volume_water from './dynamic-volume-water/icon.webp'
 import icon_dynamic_wall from './dynamic-wall/icon.webp'
@@ -467,6 +468,7 @@ export const caseLoaders: Record<string, () => Promise<{ default: DemoCard }>> =
   'distance-measure': () => import('./distance-measure/index.ts'),
   'draw-export': () => import('./draw-export/index.ts'),
   'drill-strata': () => import('./drill-strata/index.ts'),
+  'drone-flight-plan': () => import('./drone-flight-plan/index.ts'),
   'dust-dispersion': () => import('./dust-dispersion/index.ts'),
   'dynamic-volume-water': () => import('./dynamic-volume-water/index.ts'),
   'dynamic-wall': () => import('./dynamic-wall/index.ts'),
@@ -845,6 +847,7 @@ export const demos: CaseMeta[] = [
   { id: "distance-measure", title: "空间测量-距离量测", category: "measure", description: "空间/地表/投影距离量测，含地形与三维模型，实时鼠标提示", tag: "测量", icon: icon_distance_measure, updatedAt: "2026-08-24", available: true },
   { id: "draw-export", title: "标记标绘-点线面绘制与导出", category: "draw", description: "在地图上绘制点、线、面图形，支持导出 GeoJSON 与 SHP 文件，可选 WGS84/Web墨卡托/北京54/西安80 坐标系，多类型自动打包压缩", tag: "标绘导出", icon: icon_draw_export, updatedAt: "2026-08-27", available: true },
   { id: "drill-strata", title: "三维地层-钻孔建模", category: "data", description: "依据 19 处钻孔分层数据以 IDW 插值生成起伏嵌套的三维地层体素，支持整体/分层显隐控制与地层展开合并展示", tag: "三维地层", icon: icon_drill_strata, available: true },
+  { id: "drone-flight-plan", title: "无人机航测航线规划与 WPML 导出", category: "analysis", description: "航测航线规划案例：按 DJI Mini 4 Pro 视场角由相对高度反算 GSD 与航向/旁向间距，在测区生成蛇形网格航线并支持航线旋转、重叠度、逐点/折线两种模式；结合世界地形采样实现地形跟随与航点压缩，保证相对地面高度偏差在阈值内，并可导出符合 DJI WPML 1.0.2 的 KMZ 与带高程 GeoJSON，支持三维回放与跟随视角。", tag: "无人机, 航测航线, 重叠度, 地形跟随, DJI WPML", icon: icon_drone_flight_plan, updatedAt: "2026-11-28", available: true },
   { id: "dust-dispersion", title: "施工扬尘扩散模拟", category: "geo", description: "基于高斯烟羽模型构建施工扬尘扩散模拟：支持点源/线源/面源/移动源多类型扬尘源、施工道路、物料堆场、土石方作业等场景，可调整风速风向、大气稳定度、源强、城市扩散修正与网格参数；提供水平切片热力面、垂直剖面、VoxelPrimitive 三维体渲染与粒子流场四种浓度场可视化方式，每个参数附有说明提示；支持分析过程时间轴追溯与浓度场回放，动态评估学校、医院、居民区等敏感点超标情况，量化洒水、覆盖、围挡、雾炮等防控措施减排效果，并支持分析报告在线预览（PDF）与 Word、PDF 导出。", tag: "大气环境", icon: icon_dust_dispersion, updatedAt: "2026-09-11", available: true },
   { id: "dynamic-volume-water", title: "水面效果-动态体积水", category: "water", description: "指定多边形/矩形构建几何位移的动态体积水面", tag: "材质效果", icon: icon_dynamic_volume_water, updatedAt: "2026-08-26", available: true },
   { id: "dynamic-wall", title: "三维特效-动态围墙", category: "effects", description: "沿绘制路径生成带流动纹理的动态围墙，支持颜色、流动速度、纹理重复、墙高与底部高度等参数实时调节", tag: "动态墙", icon: icon_dynamic_wall, updatedAt: "2026-08-27", available: true },

@@ -222,10 +222,12 @@ import icon_meteor_three from './meteor-three/icon.webp'
 import icon_mouse_info from './mouse-info/icon.webp'
 import icon_mouse_tip from './mouse-tip/icon.webp'
 import icon_nuke_three from './nuke-three/icon.webp'
+import icon_oblique_multi_direction_planner from './oblique-multi-direction-planner/icon.webp'
 import icon_openness_analysis from './openness-analysis/icon.webp'
 import icon_perspective_analysis from './perspective-analysis/icon.webp'
 import icon_pincer_arrow from './pincer-arrow/icon.webp'
 import icon_pincer_arrow_edit from './pincer-arrow-edit/icon.webp'
+import icon_planar_wayline_planner from './planar-wayline-planner/icon.webp'
 import icon_point_buffer from './point-buffer/icon.webp'
 import icon_point_cluster from './point-cluster/icon.webp'
 import icon_point_create from './point-create/icon.webp'
@@ -234,6 +236,7 @@ import icon_point_voxel from './point-voxel/icon.webp'
 import icon_point_voxel_mass from './point-voxel-mass/icon.webp'
 import icon_polygon from './polygon/icon.webp'
 import icon_polygon_buffer from './polygon-buffer/icon.webp'
+import icon_polygon_coverage_planner from './polygon-coverage-planner/icon.webp'
 import icon_polygon_create from './polygon-create/icon.webp'
 import icon_polygon_depth_contour from './polygon-depth-contour/icon.webp'
 import icon_polygon_edit from './polygon-edit/icon.webp'
@@ -603,10 +606,12 @@ export const caseLoaders: Record<string, () => Promise<{ default: DemoCard }>> =
   'mouse-info': () => import('./mouse-info/index.ts'),
   'mouse-tip': () => import('./mouse-tip/index.ts'),
   'nuke-three': () => import('./nuke-three/index.ts'),
+  'oblique-multi-direction-planner': () => import('./oblique-multi-direction-planner/index.ts'),
   'openness-analysis': () => import('./openness-analysis/index.ts'),
   'perspective-analysis': () => import('./perspective-analysis/index.ts'),
   'pincer-arrow': () => import('./pincer-arrow/index.ts'),
   'pincer-arrow-edit': () => import('./pincer-arrow-edit/index.ts'),
+  'planar-wayline-planner': () => import('./planar-wayline-planner/index.ts'),
   'point-buffer': () => import('./point-buffer/index.ts'),
   'point-cluster': () => import('./point-cluster/index.ts'),
   'point-create': () => import('./point-create/index.ts'),
@@ -615,6 +620,7 @@ export const caseLoaders: Record<string, () => Promise<{ default: DemoCard }>> =
   'point-voxel-mass': () => import('./point-voxel-mass/index.ts'),
   'polygon': () => import('./polygon/index.ts'),
   'polygon-buffer': () => import('./polygon-buffer/index.ts'),
+  'polygon-coverage-planner': () => import('./polygon-coverage-planner/index.ts'),
   'polygon-create': () => import('./polygon-create/index.ts'),
   'polygon-depth-contour': () => import('./polygon-depth-contour/index.ts'),
   'polygon-edit': () => import('./polygon-edit/index.ts'),
@@ -982,10 +988,12 @@ export const demos: CaseMeta[] = [
   { id: "mouse-info", title: "鼠标位置-坐标与比例尺", category: "scene", description: "实时显示鼠标位置经纬度、海拔、缩放层级与比例尺", tag: "场景工具", icon: icon_mouse_info, updatedAt: "2026-08-23", available: true },
   { id: "mouse-tip", title: "鼠标移动提示", category: "scene", description: "跟随鼠标实时显示点位经纬度与高度", tag: "场景工具", icon: icon_mouse_tip, updatedAt: "2026-08-24", available: true },
   { id: "nuke-three", title: "VFX 核爆蘑菇云", category: "particles", description: "以艺术标定的视觉仿真还原经典蘑菇云五阶段：火球半球膨胀并由白炽转橙红，随后被抬升的尘柱托起；帽部在目标高度由环状发射器配合绕竖直轴涡环力场与湍流完成翻卷，帽檐另有一层反向小涡制造向下翻卷层次；地面冲击波环与高空凝结云盘向外扩张，帽顶颗粒转入重力沉降形成随风长尾落尘。火球、尘柱、帽部、涡环转速、冲击波、落尘、风速与烟雾/辉光颜色均可实时调整", tag: "Three.js, three.quarks, 粒子特效, 灾害", icon: icon_nuke_three, updatedAt: "2026-09-20", available: true },
+  { id: "oblique-multi-direction-planner", title: "倾斜摄影多方向航线规划", category: "analysis", description: "倾斜摄影多方向航线规划案例：根据云台俯仰角自动判定 1、3、4 或 5 个拍摄方向，按倾斜几何与重叠率推导边缘扩展距离并向外扩展作业多边形；每个方向独立生成平行航线、裁剪测区区间、蛇形排序与测区内最短转场，并支持多次分块补飞；实时计算有效覆盖半径与原始测区边缘覆盖率，汇总总航程、航点、照片数与时长，支持多方向三维飞行回放。", tag: "无人机, 倾斜摄影, 多方向航线, 边缘扩展, 覆盖率", icon: icon_oblique_multi_direction_planner, updatedAt: "2026-11-28", available: true },
   { id: "openness-analysis", title: "空间分析-开敞度分析", category: "analysis", description: "以 Fibonacci 球面采样向周围空间发射射线，逐方向进行建筑/地形遮挡判定，计算正开敞度、负开敞度、天空可视因子与三维全向开敞度；支持采样数、分析半径、分析点高度、半球/全球模式、地形叠加、分析球体与采样点显隐等参数，输出方向分布图与指标读数，内置功能实现说明", tag: "空间分析", icon: icon_openness_analysis, available: true },
   { id: "perspective-analysis", title: "空间分析-通视分析", category: "analysis", description: "分段比较实际高程与理论高程，判定观测点与被观测点之间是否通视", tag: "空间分析", icon: icon_perspective_analysis, available: true },
   { id: "pincer-arrow", title: "钳击箭头-双头钳形箭头", category: "draw", description: "多个控制点生成两端带箭头、中间内收的钳击(双箭头)标绘；颜色可调。", tag: "箭头", icon: icon_pincer_arrow, updatedAt: "2026-09-06", available: true },
   { id: "pincer-arrow-edit", title: "钳击箭头-编辑版", category: "draw", description: "绘制钳击箭头后可点选已绘对象，进入顶点模式拖拽整形并增删顶点，支持整体移动/旋转/缩放，可将选中或全部对象导出为 GeoJSON（编辑结果与绘制一致）。", tag: "标绘编辑", icon: icon_pincer_arrow_edit, updatedAt: "2026-09-06", available: true },
+  { id: "planar-wayline-planner", title: "面状区域正射航线规划", category: "analysis", description: "面状测区正射航线规划案例：在测区中心建立局部投影平面，由相对高度与相机视场角推导单张覆盖尺寸与航带/拍照间距；以各边走向为候选扫描角自动择优，旋转坐标系布设平行扫描线并裁剪为有效区间，按并查集将相邻航带重叠区间合并为拍照分块，再用蛇形排序与测区内可见图最短转场生成连续航迹，实时统计航程、转弯、照片数与时长并支持三维飞行回放。", tag: "无人机, 正射航测, 扫描线覆盖, 拍照分块, 航线优化", icon: icon_planar_wayline_planner, updatedAt: "2026-11-28", available: true },
   { id: "point-buffer", title: "空间分析-点缓冲区分析", category: "analysis", description: "地图点击或输入经纬度创建点，按半径(m)生成点缓冲区", tag: "缓冲区", icon: icon_point_buffer, updatedAt: "2026-08-26", available: true },
   { id: "point-cluster", title: "数据可视化-点聚合(基础版)", category: "data", description: "采用 Cesium EntityCluster 点聚合，聚合点数量随缩放动态变化", tag: "点聚合", icon: icon_point_cluster, available: true },
   { id: "point-create", title: "标点创建-动态点标注", category: "draw", description: "鼠标点击地图动态创建点标注，支持大小、颜色、高度、贴地等参数", tag: "点标记", icon: icon_point_create, updatedAt: "2026-08-26", available: true },
@@ -994,6 +1002,7 @@ export const demos: CaseMeta[] = [
   { id: "point-voxel-mass", title: "数据可视化-高性能海量体元素渲染", category: "data", description: "面向海量离散点数据的体元素流式渲染案例：在 Web Worker 中用纯 TypedArray 的 CSR 扁平空间哈希对采样点建立索引，按环形 K 近邻与反距离加权（IDW）将点数据实时重建为规则体数据，并以八叉树多级瓦片（tileSize³ / 多级 LOD）组织，通过 VoxelProvider.requestData 按屏幕误差流式供给单个 VoxelPrimitive 做 GPU 光线步进渲染。支持采样点数、随机种子、分辨率预设（128³/192³/256³）、K 近邻数、搜索半径、距离幂次、空体元素填充、可分离高斯平滑、传递函数色带（Viridis/Turbo/冷暖/地形/彩虹/Jet）、值域、不透明度、覆盖基底、步长、屏幕误差、最近邻采样与任意方向剖切等参数；剖切采用拖动低分辨率、松开高分辨率的持久化 Canvas 预览，开启 requestRenderMode 按需渲染，鼠标悬浮拾取体元素数值，并可叠加显示原始点云。", tag: "体元素渲染", icon: icon_point_voxel_mass, updatedAt: "2026-09-28", available: true },
   { id: "polygon", title: "多边形-逐点圈定区域", category: "draw", description: "左键逐点圈定范围、右键闭合生成多边形面；支持颜色与不透明度实时调整。", tag: "面绘制", icon: icon_polygon, updatedAt: "2026-09-06", available: true },
   { id: "polygon-buffer", title: "空间分析-面缓冲区分析", category: "analysis", description: "动态绘制多边形面，按缓冲值(m)生成缓冲区，支持圆角/方角端点与拐角", tag: "缓冲区", icon: icon_polygon_buffer, updatedAt: "2026-08-26", available: true },
+  { id: "polygon-coverage-planner", title: "多边形覆盖多次分块航线规划", category: "analysis", description: "多边形覆盖航线规划案例：由传感器尺寸、焦距与飞行高度反算地面分辨率 GSD 与单张覆盖宽高，结合重叠率推导航带与拍照间距；在指定方向生成平行扫描线并裁剪为测区内部区间，按蛇形顺序与测区内可见图最短转场装配主航线；对测区网格采样评估覆盖率，未覆盖区域经凸包扩展后按垂直方向自动补飞，最多支持多分块迭代，实时统计 GSD、覆盖率、航程、航点数与照片数并支持三维飞行回放。", tag: "无人机, 覆盖航线, GSD, 多分块补飞, 航点优化", icon: icon_polygon_coverage_planner, updatedAt: "2026-11-28", available: true },
   { id: "polygon-create", title: "线面绘制-动态多边形面", category: "draw", description: "鼠标点击地图动态创建多边形面，支持填充色、透明度、边框、高度等参数", tag: "面绘制", icon: icon_polygon_create, updatedAt: "2026-08-26", available: true },
   { id: "polygon-depth-contour", title: "空间分析-多边形深度图与等高线", category: "analysis", description: "手动绘制多边形，自动采样地形提取多边形内深度图并生成等高线，支持显示控制与等高距/线宽/配色/标注等参数设置", tag: "空间分析", icon: icon_polygon_depth_contour, updatedAt: "2026-09-02", available: true },
   { id: "polygon-edit", title: "多边形-编辑版", category: "draw", description: "绘制多边形后可点选已绘对象，进入顶点模式拖拽整形并增删顶点，支持整体移动/旋转/缩放，可将选中或全部对象导出为 GeoJSON（编辑结果与绘制一致）。", tag: "标绘编辑", icon: icon_polygon_edit, updatedAt: "2026-09-06", available: true },

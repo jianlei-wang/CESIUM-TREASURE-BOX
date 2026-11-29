@@ -593,7 +593,6 @@ onBeforeUnmount(() => {
   if (viewer && !viewer.isDestroyed()) {
     for (const primitive of buildingPrimitives) {
       viewer.scene.primitives.remove(primitive)
-      primitive.destroy()
     }
     buildingPrimitives = []
   }

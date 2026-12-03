@@ -309,6 +309,7 @@ import icon_terrain_height_mesh from './terrain-height-mesh/icon.webp'
 import icon_terrain_height_pick from './terrain-height-pick/icon.webp'
 import icon_terrain_height_sample from './terrain-height-sample/icon.webp'
 import icon_terrain_height_shader from './terrain-height-shader/icon.webp'
+import icon_terrain_rebuild from './terrain-rebuild/icon.webp'
 import icon_terrain_roughness from './terrain-roughness/icon.webp'
 import icon_terrain_ruggedness_index from './terrain-ruggedness-index/icon.webp'
 import icon_terrain_wetness_index from './terrain-wetness-index/icon.webp'
@@ -1078,7 +1079,7 @@ export const demos: CaseMeta[] = [
   { id: "terrain-height-pick", title: "空间分析-地形高度场·拾取深度反投影", category: "analysis", description: "复用拾取相机深度缓冲，顶视正交渲染后反投影高度，唯一包含建筑与 3D Tiles 的方案", tag: "空间分析", icon: icon_terrain_height_pick, available: true },
   { id: "terrain-height-sample", title: "空间分析-地形高度场·服务端采样", category: "analysis", description: "sampleTerrainMostDetailed 向地形服务采样规则网格高度场，作为五种方案的精度基准", tag: "空间分析", icon: icon_terrain_height_sample, available: true },
   { id: "terrain-height-shader", title: "空间分析-地形高度场·派生着色器", category: "analysis", description: "对 GLOBE pass 片元着色器做派生，正交相机顶视渲染到浮点 FBO，数百毫秒提取当前渲染 LOD", tag: "空间分析", icon: icon_terrain_height_shader, available: true },
-  { id: "terrain-rebuild", title: "空间分析-地形重建", category: "analysis", description: "参考 cesium_dev_kit 的 TerrainEdit 思路，先对真实地形采样得到基准高度场，再用一张局部三角网格覆盖编辑区：按住左键可在地表上连续开挖、堆高、整平或平滑，也可一键整块下挖；格网顶点按目标标高形变，配合台阶量化生成平底直壁、等高线与水面，并实时统计挖填方量。编辑结果可导出为 JSON 再载入，实现地形的保存与二次重建。", tag: "地形重建, 地形编辑, 挖填方, Three.js", updatedAt: "2026-11-29", available: true },
+  { id: "terrain-rebuild", title: "空间分析-地形重建", category: "analysis", description: "先对真实地形采样得到基准高度场，再用一张局部三角网格覆盖编辑区：按住左键可在地表上连续开挖、堆高、整平或平滑，也可一键整块下挖；格网顶点按目标标高形变，配合台阶量化生成平底直壁、等高线与水面，并实时统计挖填方量。编辑结果可导出为 JSON 再载入，实现地形的保存与二次重建。", tag: "地形重建, 地形编辑, 挖填方, Three.js", icon: icon_terrain_rebuild, updatedAt: "2026-11-29", available: true },
   { id: "terrain-roughness", title: "地形粗糙度分析", category: "analysis", description: "基于 Cesium 真实地形采样或导入 DEM，在自绘多边形分析区内计算地形粗糙度：可选焦点均值平滑后，用邻域极差法（窗口内 max−min）或表面积比值法（三角网三维表面积与投影面积之比）逐像元度量地表起伏与破碎程度，分位数分级设色并提取粗糙区等值线；支持真实地形采集/导入 DEM、区域绘制、参数提示、图例与结果说明、技术路线、在线报告与 PDF 导出，以及 GeoTIFF 栅格与 SHP/GeoJSON 矢量输出。", tag: "Cesium, 地形分析, 粗糙度, 邻域极差, 表面积比值", icon: icon_terrain_roughness, updatedAt: "2026-09-19", available: true },
   { id: "terrain-ruggedness-index", title: "地形崎岖率（TRI）分析", category: "analysis", description: "基于 Cesium 真实地形采样或导入 DEM，在自绘多边形分析区内计算地形崎岖率 TRI：对每个像元统计与八邻域的高程差异，支持 Riley（平方和开方）与 Wilson（绝对差均值）两种口径，经可选平滑后分位数分级设色，并用 Marching Squares 提取崎岖区等值线；支持真实地形采集/导入 DEM、区域绘制、参数提示、图例与结果说明、技术路线、在线报告与 PDF 导出，以及 GeoTIFF 栅格与 SHP/GeoJSON 矢量输出。", tag: "Cesium, 地形分析, TRI, 崎岖率, 邻域高程差", icon: icon_terrain_ruggedness_index, updatedAt: "2026-09-19", available: true },
   { id: "terrain-wetness-index", title: "地形湿润指数（TWI）分析", category: "analysis", description: "基于 Cesium 真实地形采样或导入 DEM，在自绘多边形分析区内计算地形湿润指数 TWI = ln(a / tanβ)：经洼地填充、D8 流向与汇流累积得到单宽汇水面积，结合坡度正切逐像元求解并分位数分级设色，同时用 Marching Squares 提取湿润区等值线；支持真实地形采集/导入 DEM、区域绘制、参数提示、图例与结果说明、技术路线、在线报告与 PDF 导出，以及 GeoTIFF 栅格与 SHP/GeoJSON 矢量输出。", tag: "Cesium, 地形分析, TWI, 汇流累积, 水分再分配", icon: icon_terrain_wetness_index, updatedAt: "2026-09-19", available: true },
